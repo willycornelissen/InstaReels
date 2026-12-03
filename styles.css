@@ -1,0 +1,79 @@
+.reels-dl-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+  opacity: 0.9;
+}
+
+.reels-dl-btn:hover {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.reels-dl-btn:active {
+  transform: scale(0.95);
+}
+
+.reels-dl-btn--loading {
+  opacity: 0.65;
+  pointer-events: none;
+  animation: reels-dl-pulse 0.9s infinite ease-in-out;
+}
+
+@keyframes reels-dl-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.92);
+  }
+}
+
+.reels-dl-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 2147483647;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(24, 24, 27, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.reels-dl-toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.reels-dl-toast[data-variant="success"] {
+  background: rgba(22, 101, 52, 0.95);
+}
+
+.reels-dl-toast[data-variant="error"] {
+  background: rgba(153, 27, 27, 0.95);
+}
